@@ -8,11 +8,17 @@
     Patients
 </h4>
 <div class="d-flex justify-content-between">
-    <h6 class="card-subtitle">
+    <h6 class="card-subtitle d-flex justify-content-lg-start">
         # Patients @Model.Data.Count
     </h6>
-    <a asp-controller="Patient" asp-action="Create" class="btn btn-primary">
-        New Patient
+    
+        <a asp-controller="Patient" asp-action="Create" class="btn btn-primary ">
+            New Patient
+        </a>
+    
+   
+    <a asp-controller="Patient" asp-action="Index" class="btn btn-success">
+        New Appointment
     </a>
 </div>
 <p>
@@ -58,6 +64,7 @@
                     <a href="javascript:;" data-id="@p.Id" class="btn btn-danger js-delete">
                         Delete
                     </a>
+                   
                 </td>
             </tr>
         }

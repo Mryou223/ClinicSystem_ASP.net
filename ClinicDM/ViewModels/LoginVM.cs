@@ -8,7 +8,8 @@ namespace ClinicDM.ViewModels
         public String Email { get; set; }
 
         [DataType(DataType.Password)]
+        public string Password { get; set; } = null!;
 
-        public string Password { get; set; }
+       
     }
 }

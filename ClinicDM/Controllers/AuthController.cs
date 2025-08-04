@@ -1,4 +1,6 @@
-﻿using ClinicDM.ViewModels;
+﻿using ClinicDM.Models;
+using ClinicDM.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
@@ -6,17 +8,17 @@ namespace ClinicDM.Controllers
 {
     public class AuthController : Controller
     {
-        private readonly UserManager<IdentityUser> userManager;
-        private readonly SignInManager<IdentityUser> signInManager;
+        private readonly UserManager<AppUser> userManager;
+        private readonly SignInManager<AppUser> signInManager;
 
-        public AuthController(UserManager<IdentityUser> userManager, SignInManager<IdentityUser> signInManager)
+        public AuthController(UserManager<AppUser> userManager, SignInManager<AppUser> signInManager)
         {
             this.userManager = userManager;
             this.signInManager = signInManager;
         }
-        public IActionResult Login(WebApplication ReturnUrl)
+        public IActionResult Login(string? returnUrl)
         {
-            ViewData["ReturnUrl"] = ReturnUrl;
+            ViewData["ReturnUrl"] = returnUrl;
             return View();
 
         }
@@ -45,6 +47,57 @@ namespace ClinicDM.Controllers
 
             ModelState.AddModelError(string.Empty, "Invalid login attempt.");
             return View(model);
+        }
+
+        public async Task<IActionResult> Logout()
+        {
+            await signInManager.SignOutAsync();
+            return RedirectToAction("Index", "Home");
+        }
+
+        //---------------------------------------------------------------------
+
+        [Authorize(Roles = "Admin")]
+        [ValidateAntiForgeryToken]
+        public IActionResult UserCreate()
+        {
+            return View();
+        }
+
+
+        [Authorize(Roles = "Admin")]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> UserCreate(UserCreateVM model)
+        {
+
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+
+            var user = new AppUser
+            {
+                UserName = model.Email,
+                Email = model.Email
+            };
+
+            var result = await userManager.CreateAsync(user, model.Password);
+
+            if (!result.Succeeded)
+            {
+                ModelState.AddModelError(string.Empty, "Create user failed!!");
+                return View(model);
+            }
+
+            result = await userManager.AddToRoleAsync(user, model.Role);
+            if (!result.Succeeded)
+            {
+                ModelState.AddModelError(string.Empty, "failed to add role!!");
+                return View(model);
+            }
+
+            return RedirectToAction(nameof(UserCreate));
         }
 
     }

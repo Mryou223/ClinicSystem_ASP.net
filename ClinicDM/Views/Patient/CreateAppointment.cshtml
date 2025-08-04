@@ -1,0 +1,29 @@
+﻿@using ClinicDM.Helpers
+@using ClinicDM.Models
+@model AppointmentCreateVM
+
+<h4 class="card-title">
+    Create Appointment
+</h4>
+<form method="post">
+    <div>
+        <label asp-for="patientName"></label>
+        <input asp-for="patientName" class="form-control" />
+        <span asp-validation-for="patientName" class="text-danger"></span>
+    </div>
+   
+    <div>
+        <label asp-for="DoctorName"></label>
+        <input asp-for="DoctorName" class="form-control" />
+        <span asp-validation-for="DoctorName" class="text-danger"></span>
+    </div>
+    <div>
+        <label asp-for="appointmentDate"></label>
+        <input asp-for="appointmentDate" class="form-control" />
+        <span asp-validation-for="appointmentDate" class="text-danger"></span>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

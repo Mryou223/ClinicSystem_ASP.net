@@ -16,6 +16,11 @@ namespace ClinicDM.Controllers {
             this.context = context;
         }
 
+        public IActionResult CreateAppointment()
+        {
+            var vm = new AppointmentCreateVM();
+            return View(vm);
+        }
 
         public IActionResult Index(PatientFilterVM filter) {
 

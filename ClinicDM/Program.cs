@@ -1,3 +1,4 @@
+using ClinicDM.Models;
 using EFCore.ClinicModels;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -9,7 +10,7 @@ var connString = builder.Configuration.GetConnectionString("DefaultConnection");
 builder.Services.AddDbContext<ClinicContext>(options => options.UseSqlServer(connString));
 
 
-builder.Services.AddIdentity<IdentityUser, IdentityRole>()
+builder.Services.AddIdentity<AppUser, IdentityRole>()
     .AddEntityFrameworkStores<ClinicContext>()
     .AddDefaultTokenProviders();
 builder.Services.ConfigureApplicationCookie(options => {
@@ -42,7 +43,7 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
 // Seed the admin user
-await ClinicDM.Helpers.AdminSeeder.CreatAdmin(app);
+await ClinicDM.Helpers.AdminSeeder.CreateAdmin(app);
 
 
 app.Run();
